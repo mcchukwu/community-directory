@@ -48,3 +48,32 @@ h3 {
 p {
   margin: 0 0 1rem;
 }
+
+.resource-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.resource-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.resource-row h2 {
+  font-size: 1.15rem;
+}
+
+.resource-row p:last-child {
+  margin-bottom: 0;
+}
+
+.resource-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
