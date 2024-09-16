@@ -1,0 +1,163 @@
+export type Category =
+  | "Food"
+  | "Education"
+  | "Health"
+  | "Arts"
+  | "Sports"
+  | "Support";
+
+export type LocationName =
+  | "Alder Park"
+  | "Millbrook"
+  | "Southgate"
+  | "Harbour View";
+
+export interface Resource {
+  slug: string;
+  name: string;
+  description: string;
+  category: Category;
+  location: LocationName;
+  address: string;
+  phone: string;
+  email: string;
+}
+
+export const resources: Resource[] = [
+  {
+    slug: "alder-park-food-bank",
+    name: "Alder Park Food Bank",
+    description:
+      "A weekly food bank for households in Alder Park, with a small pantry of dry goods and fresh produce when available.",
+    category: "Food",
+    location: "Alder Park",
+    address: "14 Mercer Street, Alder Park",
+    phone: "555-0142",
+    email: "hello@alderparkfoodbank.example",
+  },
+  {
+    slug: "millbrook-community-kitchen",
+    name: "Millbrook Community Kitchen",
+    description:
+      "A volunteer kitchen serving hot lunches and running a basic cooking class for anyone in the neighbourhood.",
+    category: "Food",
+    location: "Millbrook",
+    address: "2 Weaver Lane, Millbrook",
+    phone: "555-0177",
+    email: "kitchen@millbrookcommunity.example",
+  },
+  {
+    slug: "southgate-tutoring-hub",
+    name: "Southgate Tutoring Hub",
+    description:
+      "Free after-school tutoring for secondary students, with volunteers covering maths, science and English.",
+    category: "Education",
+    location: "Southgate",
+    address: "88 Rowan Road, Southgate",
+    phone: "555-0119",
+    email: "learn@southgatetutoring.example",
+  },
+  {
+    slug: "alder-park-toy-library",
+    name: "Alder Park Toy Library",
+    description:
+      "A toy lending library for families with young children, with puzzles, board games and outdoor toys to borrow.",
+    category: "Education",
+    location: "Alder Park",
+    address: "3 Chapel Yard, Alder Park",
+    phone: "555-0164",
+    email: "toys@alderparktoylibrary.example",
+  },
+  {
+    slug: "harbour-view-clinic",
+    name: "Harbour View Clinic",
+    description:
+      "A walk-in clinic offering general consultations and a weekly drop-in session for older residents.",
+    category: "Health",
+    location: "Harbour View",
+    address: "41 Quay Street, Harbour View",
+    phone: "555-0188",
+    email: "reception@harbourviewclinic.example",
+  },
+  {
+    slug: "millbrook-mental-health-line",
+    name: "Millbrook Mental Health Line",
+    description:
+      "A telephone support line staffed by trained volunteers, with a call-back service for people who prefer not to wait.",
+    category: "Health",
+    location: "Millbrook",
+    address: "31 Grove Terrace, Millbrook",
+    phone: "555-0190",
+    email: "support@millbrookmentalhealth.example",
+  },
+  {
+    slug: "southgate-arts-collective",
+    name: "Southgate Arts Collective",
+    description:
+      "A shared studio and exhibition space for local artists, with open evenings and a monthly print workshop.",
+    category: "Arts",
+    location: "Southgate",
+    address: "7 Foundry Row, Southgate",
+    phone: "555-0133",
+    email: "studio@southgatearts.example",
+  },
+  {
+    slug: "harbour-view-choir",
+    name: "Harbour View Choir",
+    description:
+      "A community choir that rehearses weekly and performs at the harbour festival. No audition and no experience needed.",
+    category: "Arts",
+    location: "Harbour View",
+    address: "12 Sailmaker Court, Harbour View",
+    phone: "555-0155",
+    email: "sing@harbourviewchoir.example",
+  },
+  {
+    slug: "alder-park-running-club",
+    name: "Alder Park Running Club",
+    description:
+      "A friendly running club with a Saturday social run, a beginners group and a shared lift to local races.",
+    category: "Sports",
+    location: "Alder Park",
+    address: "Alder Park Pavilion, Alder Park",
+    phone: "555-0121",
+    email: "run@alderparkrunners.example",
+  },
+  {
+    slug: "millbrook-youth-football",
+    name: "Millbrook Youth Football",
+    description:
+      "Weekend football for ages 8 to 16, with loaned kit and a free taster session at the start of each season.",
+    category: "Sports",
+    location: "Millbrook",
+    address: "Millbrook Recreation Ground, Millbrook",
+    phone: "555-0146",
+    email: "coach@millbrookyouthfc.example",
+  },
+  {
+    slug: "southgate-advice-service",
+    name: "Southgate Advice Service",
+    description:
+      "Free advice on housing, benefits and employment, with drop-in hours and telephone appointments.",
+    category: "Support",
+    location: "Southgate",
+    address: "22 Market Arcade, Southgate",
+    phone: "555-0102",
+    email: "advice@southgateadvice.example",
+  },
+  {
+    slug: "harbour-view-family-support",
+    name: "Harbour View Family Support",
+    description:
+      "Practical support for families with young children, including a weekly play group and help with forms.",
+    category: "Support",
+    location: "Harbour View",
+    address: "5 Netley Close, Harbour View",
+    phone: "555-0179",
+    email: "families@harbourviewfamily.example",
+  },
+];
+
+export function getResources(): Resource[] {
+  return [...resources].sort((a, b) => a.name.localeCompare(b.name));
+}
