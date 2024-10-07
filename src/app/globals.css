@@ -77,3 +77,41 @@ p {
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
 }
+
+.back-link {
+  font-size: 0.9rem;
+}
+
+.lede {
+  font-size: 1.05rem;
+  max-width: 44rem;
+}
+
+.detail-block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.detail-block h2 {
+  font-size: 1.05rem;
+}
+
+.detail-list {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  grid-template-columns: max-content 1fr;
+  margin: 0;
+}
+
+.detail-list dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.detail-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

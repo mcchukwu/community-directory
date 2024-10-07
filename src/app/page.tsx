@@ -1,4 +1,5 @@
 import { getResources } from "@/data/resources";
+import Link from "next/link";
 
 export default function Home() {
   const resources = getResources();
@@ -13,7 +14,11 @@ export default function Home() {
       <ul className="resource-list">
         {resources.map((resource) => (
           <li key={resource.slug} className="resource-row">
-            <h2>{resource.name}</h2>
+            <h2>
+              <Link href={`/resources/${resource.slug}`}>
+                {resource.name}
+              </Link>
+            </h2>
             <p className="resource-meta">
               {resource.category} · {resource.location}
             </p>

@@ -161,3 +161,7 @@ export const resources: Resource[] = [
 export function getResources(): Resource[] {
   return [...resources].sort((a, b) => a.name.localeCompare(b.name));
 }
+
+export function getResource(slug: string): Resource | undefined {
+  return resources.find((resource) => resource.slug === slug);
+}
