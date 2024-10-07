@@ -1,5 +1,5 @@
+import { ResourceCard } from "@/components/ResourceCard";
 import { getResources } from "@/data/resources";
-import Link from "next/link";
 
 export default function Home() {
   const resources = getResources();
@@ -11,19 +11,9 @@ export default function Home() {
         {resources.length} community resources, all fictional sample data.
       </p>
 
-      <ul className="resource-list">
+      <ul className="card-grid">
         {resources.map((resource) => (
-          <li key={resource.slug} className="resource-row">
-            <h2>
-              <Link href={`/resources/${resource.slug}`}>
-                {resource.name}
-              </Link>
-            </h2>
-            <p className="resource-meta">
-              {resource.category} · {resource.location}
-            </p>
-            <p>{resource.description}</p>
-          </li>
+          <ResourceCard key={resource.slug} resource={resource} />
         ))}
       </ul>
     </main>
