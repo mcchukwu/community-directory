@@ -1,4 +1,4 @@
-import { ResourceCard } from "@/components/ResourceCard";
+import { ResourceBrowser } from "@/components/ResourceBrowser";
 import { getResources } from "@/data/resources";
 
 export default function Home() {
@@ -11,11 +11,7 @@ export default function Home() {
         {resources.length} community resources, all fictional sample data.
       </p>
 
-      <ul className="card-grid">
-        {resources.map((resource) => (
-          <ResourceCard key={resource.slug} resource={resource} />
-        ))}
-      </ul>
+      <ResourceBrowser resources={resources} />
     </main>
   );
 }
