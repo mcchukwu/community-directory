@@ -20,6 +20,10 @@ const locations: LocationName[] = [
   "Harbour View",
 ];
 
+const PAGE_SIZE = 6;
+
+type SortOrder = "name-asc" | "name-desc";
+
 interface ResourceBrowserProps {
   resources: Resource[];
 }
@@ -28,6 +32,8 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "All">("All");
   const [location, setLocation] = useState<LocationName | "All">("All");
+  const [sort, setSort] = useState<SortOrder>("name-asc");
+  const [page, setPage] = useState(1);
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -46,6 +52,36 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
     });
   }, [resources, query, category, location]);
 
+  const sorted = useMemo(() => {
+    const direction = sort === "name-asc" ? 1 : -1;
+
+    return [...visible].sort(
+      (a, b) => a.name.localeCompare(b.name) * direction
+    );
+  }, [visible, sort]);
+
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = sorted.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
+
+  function changeQuery(value: string) {
+    setQuery(value);
+    setPage(1);
+  }
+
+  function changeCategory(value: Category | "All") {
+    setCategory(value);
+    setPage(1);
+  }
+
+  function changeLocation(value: LocationName | "All") {
+    setLocation(value);
+    setPage(1);
+  }
+
   return (
     <>
       <form
@@ -60,7 +96,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
             type="search"
             value={query}
             placeholder="Name or description"
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => changeQuery(event.target.value)}
           />
         </div>
 
@@ -69,7 +105,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
           <button
             type="button"
             aria-pressed={category === "All"}
-            onClick={() => setCategory("All")}
+            onClick={() => changeCategory("All")}
           >
             All
           </button>
@@ -78,7 +114,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
               key={item}
               type="button"
               aria-pressed={category === item}
-              onClick={() => setCategory(item)}
+              onClick={() => changeCategory(item)}
             >
               {item}
             </button>
@@ -91,7 +127,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
             id="location-filter"
             value={location}
             onChange={(event) =>
-              setLocation(event.target.value as LocationName | "All")
+              changeLocation(event.target.value as LocationName | "All")
             }
           >
             <option value="All">All locations</option>
@@ -102,13 +138,50 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
             ))}
           </select>
         </div>
+
+        <div className="select-row">
+          <label htmlFor="sort-order">Sort by</label>
+          <select
+            id="sort-order"
+            value={sort}
+            onChange={(event) => {
+              setSort(event.target.value as SortOrder);
+              setPage(1);
+            }}
+          >
+            <option value="name-asc">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+          </select>
+        </div>
       </form>
 
       <ul className="card-grid">
-        {visible.map((resource) => (
+        {pageItems.map((resource) => (
           <ResourceCard key={resource.slug} resource={resource} />
         ))}
       </ul>
+
+      {totalPages > 1 && (
+        <nav className="pagination" aria-label="Result pages">
+          <button
+            type="button"
+            onClick={() => setPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
+            Previous
+          </button>
+          <p>
+            Page {currentPage} of {totalPages}
+          </p>
+          <button
+            type="button"
+            onClick={() => setPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
+            Next
+          </button>
+        </nav>
+      )}
     </>
   );
 }
