@@ -78,6 +78,26 @@ p {
   width: 100%;
 }
 
+.select-row {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 16rem;
+}
+
+.select-row label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.select-row select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  width: 100%;
+}
+
 .chip-group {
   border: 0;
   display: flex;

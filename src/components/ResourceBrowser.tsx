@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { ResourceCard } from "@/components/ResourceCard";
-import type { Category, Resource } from "@/data/resources";
+import type { Category, LocationName, Resource } from "@/data/resources";
 
 const categories: Category[] = [
   "Food",
@@ -13,6 +13,13 @@ const categories: Category[] = [
   "Support",
 ];
 
+const locations: LocationName[] = [
+  "Alder Park",
+  "Millbrook",
+  "Southgate",
+  "Harbour View",
+];
+
 interface ResourceBrowserProps {
   resources: Resource[];
 }
@@ -20,6 +27,7 @@ interface ResourceBrowserProps {
 export function ResourceBrowser({ resources }: ResourceBrowserProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "All">("All");
+  const [location, setLocation] = useState<LocationName | "All">("All");
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -27,14 +35,16 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
     return resources.filter((resource) => {
       const matchesCategory =
         category === "All" || resource.category === category;
+      const matchesLocation =
+        location === "All" || resource.location === location;
       const matchesQuery =
         term === "" ||
         resource.name.toLowerCase().includes(term) ||
         resource.description.toLowerCase().includes(term);
 
-      return matchesCategory && matchesQuery;
+      return matchesCategory && matchesLocation && matchesQuery;
     });
-  }, [resources, query, category]);
+  }, [resources, query, category, location]);
 
   return (
     <>
@@ -74,6 +84,24 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
             </button>
           ))}
         </fieldset>
+
+        <div className="select-row">
+          <label htmlFor="location-filter">Location</label>
+          <select
+            id="location-filter"
+            value={location}
+            onChange={(event) =>
+              setLocation(event.target.value as LocationName | "All")
+            }
+          >
+            <option value="All">All locations</option>
+            {locations.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </div>
       </form>
 
       <ul className="card-grid">
