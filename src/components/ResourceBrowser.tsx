@@ -82,6 +82,23 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
     setPage(1);
   }
 
+  function resetFilters() {
+    setQuery("");
+    setCategory("All");
+    setLocation("All");
+    setPage(1);
+  }
+
+  function describeFilters() {
+    const parts: string[] = [];
+
+    if (query.trim()) parts.push(`"${query.trim()}"`);
+    if (category !== "All") parts.push(category);
+    if (location !== "All") parts.push(location);
+
+    return parts.join(", ");
+  }
+
   return (
     <>
       <form
@@ -160,6 +177,19 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
           <ResourceCard key={resource.slug} resource={resource} />
         ))}
       </ul>
+
+      {sorted.length === 0 && (
+        <section className="empty-state" aria-labelledby="empty-heading">
+          <h2 id="empty-heading">No resources match</h2>
+          <p>
+            Nothing matches {describeFilters()}. Try a different word, or clear
+            the filters to see every resource.
+          </p>
+          <button type="button" onClick={resetFilters}>
+            Clear filters
+          </button>
+        </section>
+      )}
 
       {totalPages > 1 && (
         <nav className="pagination" aria-label="Result pages">
