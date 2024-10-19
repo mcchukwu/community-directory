@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { getResource, resources } from "@/data/resources";
 
 interface ResourcePageProps {
@@ -8,6 +9,19 @@ interface ResourcePageProps {
 
 export function generateStaticParams() {
   return resources.map((resource) => ({ slug: resource.slug }));
+}
+
+export function generateMetadata({ params }: ResourcePageProps): Metadata {
+  const resource = getResource(params.slug);
+
+  if (!resource) {
+    return { title: "Resource not found" };
+  }
+
+  return {
+    title: resource.name,
+    description: resource.description,
+  };
 }
 
 export default function ResourcePage({ params }: ResourcePageProps) {
