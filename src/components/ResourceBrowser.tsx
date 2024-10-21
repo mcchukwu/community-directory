@@ -2,23 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { ResourceCard } from "@/components/ResourceCard";
-import type { Category, LocationName, Resource } from "@/data/resources";
-
-const categories: Category[] = [
-  "Food",
-  "Education",
-  "Health",
-  "Arts",
-  "Sports",
-  "Support",
-];
-
-const locations: LocationName[] = [
-  "Alder Park",
-  "Millbrook",
-  "Southgate",
-  "Harbour View",
-];
+import {
+  categories,
+  locations,
+  type Category,
+  type LocationName,
+  type Resource,
+} from "@/data/resources";
 
 const PAGE_SIZE = 6;
 

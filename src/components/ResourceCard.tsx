@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Resource } from "@/data/resources";
+import { categoryToSlug, type Resource } from "@/data/resources";
 
 interface ResourceCardProps {
   resource: Resource;
@@ -8,7 +8,12 @@ interface ResourceCardProps {
 export function ResourceCard({ resource }: ResourceCardProps) {
   return (
     <li className="card">
-      <p className="card-category">{resource.category}</p>
+      <Link
+        className="card-category"
+        href={`/categories/${categoryToSlug(resource.category)}`}
+      >
+        {resource.category}
+      </Link>
       <h2 className="card-title">
         <Link href={`/resources/${resource.slug}`}>{resource.name}</Link>
       </h2>

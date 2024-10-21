@@ -23,6 +23,22 @@ export interface Resource {
   email: string;
 }
 
+export const categories: Category[] = [
+  "Food",
+  "Education",
+  "Health",
+  "Arts",
+  "Sports",
+  "Support",
+];
+
+export const locations: LocationName[] = [
+  "Alder Park",
+  "Millbrook",
+  "Southgate",
+  "Harbour View",
+];
+
 export const resources: Resource[] = [
   {
     slug: "alder-park-food-bank",
@@ -164,4 +180,16 @@ export function getResources(): Resource[] {
 
 export function getResource(slug: string): Resource | undefined {
   return resources.find((resource) => resource.slug === slug);
+}
+
+export function categoryToSlug(category: Category): string {
+  return category.toLowerCase().replace(/\s+/g, "-");
+}
+
+export function categoryFromSlug(slug: string): Category | undefined {
+  return categories.find((category) => categoryToSlug(category) === slug);
+}
+
+export function getResourcesByCategory(category: Category): Resource[] {
+  return getResources().filter((resource) => resource.category === category);
 }

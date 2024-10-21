@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getResource, resources } from "@/data/resources";
+import { categoryToSlug, getResource, resources } from "@/data/resources";
 
 interface ResourcePageProps {
   params: { slug: string };
 }
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return resources.map((resource) => ({ slug: resource.slug }));
@@ -39,7 +41,10 @@ export default function ResourcePage({ params }: ResourcePageProps) {
 
       <h1>{resource.name}</h1>
       <p className="resource-meta">
-        {resource.category} · {resource.location}
+        <Link href={`/categories/${categoryToSlug(resource.category)}`}>
+          {resource.category}
+        </Link>{" "}
+        · {resource.location}
       </p>
       <p className="lede">{resource.description}</p>
 

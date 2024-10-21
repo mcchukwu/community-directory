@@ -298,7 +298,12 @@ p {
   font-weight: 600;
   letter-spacing: 0.04em;
   margin-bottom: 0.25rem;
+  text-decoration: none;
   text-transform: uppercase;
+}
+
+.card-category:hover {
+  text-decoration: underline;
 }
 
 .card-title {
