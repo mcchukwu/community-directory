@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,6 +19,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <header className="site-header">
+          <div className="shell header-inner">
+            <Link className="brand" href="/">
+              Community Directory
+            </Link>
+            <span className="site-badge">Sample data</span>
+          </div>
+        </header>
         <div className="shell">{children}</div>
       </body>
     </html>

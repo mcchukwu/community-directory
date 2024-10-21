@@ -117,58 +117,60 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
           />
         </div>
 
-        <fieldset className="chip-group">
-          <legend>Category</legend>
-          <button
-            type="button"
-            aria-pressed={category === "All"}
-            onClick={() => changeCategory("All")}
-          >
-            All
-          </button>
-          {categories.map((item) => (
+        <div className="filter-controls">
+          <fieldset className="chip-group">
+            <legend>Category</legend>
             <button
-              key={item}
               type="button"
-              aria-pressed={category === item}
-              onClick={() => changeCategory(item)}
+              aria-pressed={category === "All"}
+              onClick={() => changeCategory("All")}
             >
-              {item}
+              All
             </button>
-          ))}
-        </fieldset>
-
-        <div className="select-row">
-          <label htmlFor="location-filter">Location</label>
-          <select
-            id="location-filter"
-            value={location}
-            onChange={(event) =>
-              changeLocation(event.target.value as LocationName | "All")
-            }
-          >
-            <option value="All">All locations</option>
-            {locations.map((item) => (
-              <option key={item} value={item}>
+            {categories.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={category === item}
+                onClick={() => changeCategory(item)}
+              >
                 {item}
-              </option>
+              </button>
             ))}
-          </select>
-        </div>
+          </fieldset>
 
-        <div className="select-row">
-          <label htmlFor="sort-order">Sort by</label>
-          <select
-            id="sort-order"
-            value={sort}
-            onChange={(event) => {
-              setSort(event.target.value as SortOrder);
-              setPage(1);
-            }}
-          >
-            <option value="name-asc">Name A–Z</option>
-            <option value="name-desc">Name Z–A</option>
-          </select>
+          <div className="select-row">
+            <label htmlFor="location-filter">Location</label>
+            <select
+              id="location-filter"
+              value={location}
+              onChange={(event) =>
+                changeLocation(event.target.value as LocationName | "All")
+              }
+            >
+              <option value="All">All locations</option>
+              {locations.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="select-row">
+            <label htmlFor="sort-order">Sort by</label>
+            <select
+              id="sort-order"
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value as SortOrder);
+                setPage(1);
+              }}
+            >
+              <option value="name-asc">Name A–Z</option>
+              <option value="name-desc">Name Z–A</option>
+            </select>
+          </div>
         </div>
       </form>
 
