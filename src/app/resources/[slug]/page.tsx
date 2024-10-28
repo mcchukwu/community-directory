@@ -54,10 +54,37 @@ export default function ResourcePage({ params }: ResourcePageProps) {
         <dl className="detail-list">
           <dt>Address</dt>
           <dd>{resource.address}</dd>
-          <dt>Phone</dt>
-          <dd>{resource.phone}</dd>
-          <dt>Email</dt>
-          <dd>{resource.email}</dd>
+          {resource.phone && (
+            <>
+              <dt>Phone</dt>
+              <dd>
+                <a href={`tel:${resource.phone}`}>{resource.phone}</a>
+              </dd>
+            </>
+          )}
+          {resource.email && (
+            <>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${resource.email}`}>{resource.email}</a>
+              </dd>
+            </>
+          )}
+          {resource.website && (
+            <>
+              <dt>Website</dt>
+              <dd>
+                <a
+                  href={resource.website}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {resource.website.replace(/^https?:\/\//, "")}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </dd>
+            </>
+          )}
         </dl>
       </section>
 

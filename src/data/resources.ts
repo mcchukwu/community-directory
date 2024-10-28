@@ -24,8 +24,9 @@ export interface Resource {
   category: Category;
   location: LocationName;
   address: string;
-  phone: string;
-  email: string;
+  phone?: string;
+  email?: string;
+  website?: string;
   openingHours?: OpeningHours[];
 }
 
@@ -56,6 +57,7 @@ export const resources: Resource[] = [
     address: "14 Mercer Street, Alder Park",
     phone: "555-0142",
     email: "hello@alderparkfoodbank.example",
+    website: "https://alderparkfoodbank.example",
     openingHours: [
       { days: "Tuesday", hours: "10:00am – 2:00pm" },
       { days: "Thursday", hours: "4:00pm – 7:00pm" },
@@ -71,6 +73,7 @@ export const resources: Resource[] = [
     address: "2 Weaver Lane, Millbrook",
     phone: "555-0177",
     email: "kitchen@millbrookcommunity.example",
+    website: "https://millbrookcommunity.example",
     openingHours: [{ days: "Monday to Friday", hours: "12:00pm – 2:00pm" }],
   },
   {
@@ -83,6 +86,7 @@ export const resources: Resource[] = [
     address: "88 Rowan Road, Southgate",
     phone: "555-0119",
     email: "learn@southgatetutoring.example",
+    website: "https://southgatetutoring.example",
     openingHours: [{ days: "Monday to Thursday", hours: "4:00pm – 6:30pm" }],
   },
   {
@@ -110,6 +114,7 @@ export const resources: Resource[] = [
     address: "41 Quay Street, Harbour View",
     phone: "555-0188",
     email: "reception@harbourviewclinic.example",
+    website: "https://harbourviewclinic.example",
     openingHours: [
       { days: "Monday to Friday", hours: "8:30am – 5:00pm" },
       { days: "Saturday", hours: "9:00am – 12:00pm" },
@@ -137,6 +142,7 @@ export const resources: Resource[] = [
     address: "7 Foundry Row, Southgate",
     phone: "555-0133",
     email: "studio@southgatearts.example",
+    website: "https://southgatearts.example",
     openingHours: [{ days: "Tuesday to Sunday", hours: "10:00am – 6:00pm" }],
   },
   {
@@ -161,6 +167,7 @@ export const resources: Resource[] = [
     address: "Alder Park Pavilion, Alder Park",
     phone: "555-0121",
     email: "run@alderparkrunners.example",
+    website: "https://alderparkrunners.example",
     openingHours: [{ days: "Saturday", hours: "8:30am – 10:00am" }],
   },
   {
@@ -172,7 +179,7 @@ export const resources: Resource[] = [
     location: "Millbrook",
     address: "Millbrook Recreation Ground, Millbrook",
     phone: "555-0146",
-    email: "coach@millbrookyouthfc.example",
+    website: "https://millbrookyouthfc.example",
   },
   {
     slug: "southgate-advice-service",
@@ -196,7 +203,6 @@ export const resources: Resource[] = [
     category: "Support",
     location: "Harbour View",
     address: "5 Netley Close, Harbour View",
-    phone: "555-0179",
     email: "families@harbourviewfamily.example",
   },
 ];
