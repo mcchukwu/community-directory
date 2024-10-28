@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -59,6 +60,20 @@ export default function ResourcePage({ params }: ResourcePageProps) {
           <dd>{resource.email}</dd>
         </dl>
       </section>
+
+      {resource.openingHours && (
+        <section aria-labelledby="opening-heading" className="detail-block">
+          <h2 id="opening-heading">Opening hours</h2>
+          <dl className="detail-list">
+            {resource.openingHours.map((entry) => (
+              <Fragment key={entry.days}>
+                <dt>{entry.days}</dt>
+                <dd>{entry.hours}</dd>
+              </Fragment>
+            ))}
+          </dl>
+        </section>
+      )}
     </main>
   );
 }

@@ -12,6 +12,11 @@ export type LocationName =
   | "Southgate"
   | "Harbour View";
 
+export interface OpeningHours {
+  days: string;
+  hours: string;
+}
+
 export interface Resource {
   slug: string;
   name: string;
@@ -21,6 +26,7 @@ export interface Resource {
   address: string;
   phone: string;
   email: string;
+  openingHours?: OpeningHours[];
 }
 
 export const categories: Category[] = [
@@ -50,6 +56,10 @@ export const resources: Resource[] = [
     address: "14 Mercer Street, Alder Park",
     phone: "555-0142",
     email: "hello@alderparkfoodbank.example",
+    openingHours: [
+      { days: "Tuesday", hours: "10:00am – 2:00pm" },
+      { days: "Thursday", hours: "4:00pm – 7:00pm" },
+    ],
   },
   {
     slug: "millbrook-community-kitchen",
@@ -61,6 +71,7 @@ export const resources: Resource[] = [
     address: "2 Weaver Lane, Millbrook",
     phone: "555-0177",
     email: "kitchen@millbrookcommunity.example",
+    openingHours: [{ days: "Monday to Friday", hours: "12:00pm – 2:00pm" }],
   },
   {
     slug: "southgate-tutoring-hub",
@@ -72,6 +83,7 @@ export const resources: Resource[] = [
     address: "88 Rowan Road, Southgate",
     phone: "555-0119",
     email: "learn@southgatetutoring.example",
+    openingHours: [{ days: "Monday to Thursday", hours: "4:00pm – 6:30pm" }],
   },
   {
     slug: "alder-park-toy-library",
@@ -83,6 +95,10 @@ export const resources: Resource[] = [
     address: "3 Chapel Yard, Alder Park",
     phone: "555-0164",
     email: "toys@alderparktoylibrary.example",
+    openingHours: [
+      { days: "Wednesday", hours: "9:30am – 12:00pm" },
+      { days: "Saturday", hours: "10:00am – 1:00pm" },
+    ],
   },
   {
     slug: "harbour-view-clinic",
@@ -94,6 +110,10 @@ export const resources: Resource[] = [
     address: "41 Quay Street, Harbour View",
     phone: "555-0188",
     email: "reception@harbourviewclinic.example",
+    openingHours: [
+      { days: "Monday to Friday", hours: "8:30am – 5:00pm" },
+      { days: "Saturday", hours: "9:00am – 12:00pm" },
+    ],
   },
   {
     slug: "millbrook-mental-health-line",
@@ -105,6 +125,7 @@ export const resources: Resource[] = [
     address: "31 Grove Terrace, Millbrook",
     phone: "555-0190",
     email: "support@millbrookmentalhealth.example",
+    openingHours: [{ days: "Every day", hours: "6:00pm – 10:00pm" }],
   },
   {
     slug: "southgate-arts-collective",
@@ -116,6 +137,7 @@ export const resources: Resource[] = [
     address: "7 Foundry Row, Southgate",
     phone: "555-0133",
     email: "studio@southgatearts.example",
+    openingHours: [{ days: "Tuesday to Sunday", hours: "10:00am – 6:00pm" }],
   },
   {
     slug: "harbour-view-choir",
@@ -127,6 +149,7 @@ export const resources: Resource[] = [
     address: "12 Sailmaker Court, Harbour View",
     phone: "555-0155",
     email: "sing@harbourviewchoir.example",
+    openingHours: [{ days: "Thursday", hours: "7:30pm – 9:30pm" }],
   },
   {
     slug: "alder-park-running-club",
@@ -138,6 +161,7 @@ export const resources: Resource[] = [
     address: "Alder Park Pavilion, Alder Park",
     phone: "555-0121",
     email: "run@alderparkrunners.example",
+    openingHours: [{ days: "Saturday", hours: "8:30am – 10:00am" }],
   },
   {
     slug: "millbrook-youth-football",
@@ -160,6 +184,9 @@ export const resources: Resource[] = [
     address: "22 Market Arcade, Southgate",
     phone: "555-0102",
     email: "advice@southgateadvice.example",
+    openingHours: [
+      { days: "Monday, Wednesday and Friday", hours: "9:00am – 1:00pm" },
+    ],
   },
   {
     slug: "harbour-view-family-support",
