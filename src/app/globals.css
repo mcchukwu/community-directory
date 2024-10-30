@@ -326,6 +326,15 @@ p {
   margin-bottom: 0.5rem;
 }
 
+.card-location a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-location a:hover {
+  text-decoration: underline;
+}
+
 .card-description {
   font-size: 0.95rem;
   margin-bottom: 0;

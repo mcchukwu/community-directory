@@ -226,3 +226,15 @@ export function categoryFromSlug(slug: string): Category | undefined {
 export function getResourcesByCategory(category: Category): Resource[] {
   return getResources().filter((resource) => resource.category === category);
 }
+
+export function locationToSlug(location: LocationName): string {
+  return location.toLowerCase().replace(/\s+/g, "-");
+}
+
+export function locationFromSlug(slug: string): LocationName | undefined {
+  return locations.find((location) => locationToSlug(location) === slug);
+}
+
+export function getResourcesByLocation(location: LocationName): Resource[] {
+  return getResources().filter((resource) => resource.location === location);
+}

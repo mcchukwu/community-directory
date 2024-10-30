@@ -2,7 +2,12 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { categoryToSlug, getResource, resources } from "@/data/resources";
+import {
+  categoryToSlug,
+  getResource,
+  locationToSlug,
+  resources,
+} from "@/data/resources";
 
 interface ResourcePageProps {
   params: { slug: string };
@@ -45,7 +50,10 @@ export default function ResourcePage({ params }: ResourcePageProps) {
         <Link href={`/categories/${categoryToSlug(resource.category)}`}>
           {resource.category}
         </Link>{" "}
-        · {resource.location}
+        ·{" "}
+        <Link href={`/locations/${locationToSlug(resource.location)}`}>
+          {resource.location}
+        </Link>
       </p>
       <p className="lede">{resource.description}</p>
 
