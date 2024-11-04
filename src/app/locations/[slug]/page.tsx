@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ResourceCard } from "@/components/ResourceCard";
 import {
   getResourcesByLocation,
@@ -43,9 +43,9 @@ export default function LocationPage({ params }: LocationPageProps) {
 
   return (
     <main>
-      <p className="back-link">
-        <Link href="/">Back to the directory</Link>
-      </p>
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }, { label: location }]}
+      />
 
       <h1>{location}</h1>
       <p>

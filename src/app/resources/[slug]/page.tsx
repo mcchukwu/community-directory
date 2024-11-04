@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import {
   categoryToSlug,
   getResource,
@@ -41,9 +42,16 @@ export default function ResourcePage({ params }: ResourcePageProps) {
 
   return (
     <main>
-      <p className="back-link">
-        <Link href="/">Back to the directory</Link>
-      </p>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          {
+            label: resource.category,
+            href: `/categories/${categoryToSlug(resource.category)}`,
+          },
+          { label: resource.name },
+        ]}
+      />
 
       <h1>{resource.name}</h1>
       <p className="resource-meta">

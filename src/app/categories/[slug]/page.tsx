@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ResourceCard } from "@/components/ResourceCard";
 import {
   categories,
@@ -43,9 +43,9 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <main>
-      <p className="back-link">
-        <Link href="/">Back to the directory</Link>
-      </p>
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }, { label: category }]}
+      />
 
       <h1>{category}</h1>
       <p>

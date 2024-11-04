@@ -346,8 +346,24 @@ p {
   margin-bottom: 0.5rem;
 }
 
-.back-link {
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
   font-size: 0.9rem;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.breadcrumbs li:not(:first-child)::before {
+  color: var(--muted);
+  content: "/";
+  margin-right: 0.4rem;
+}
+
+.breadcrumbs li span {
+  color: var(--muted);
 }
 
 .lede {
