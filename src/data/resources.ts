@@ -238,3 +238,20 @@ export function locationFromSlug(slug: string): LocationName | undefined {
 export function getResourcesByLocation(location: LocationName): Resource[] {
   return getResources().filter((resource) => resource.location === location);
 }
+
+export function getRelatedResources(resource: Resource, limit = 3): Resource[] {
+  return getResources()
+    .filter(
+      (item) =>
+        item.slug !== resource.slug &&
+        (item.category === resource.category ||
+          item.location === resource.location)
+    )
+    .sort((a, b) => {
+      const aRank = a.category === resource.category ? 0 : 1;
+      const bRank = b.category === resource.category ? 0 : 1;
+
+      return aRank - bRank || a.name.localeCompare(b.name);
+    })
+    .slice(0, limit);
+}

@@ -399,3 +399,17 @@ p {
   margin: 0;
   overflow-wrap: anywhere;
 }
+
+.related-block {
+  margin-top: 2rem;
+}
+
+.related-block h2 {
+  font-size: 1.15rem;
+}
+
+.related-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}

@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ResourceCard } from "@/components/ResourceCard";
 import {
   categoryToSlug,
+  getRelatedResources,
   getResource,
   locationToSlug,
   resources,
@@ -39,6 +41,8 @@ export default function ResourcePage({ params }: ResourcePageProps) {
   if (!resource) {
     notFound();
   }
+
+  const related = getRelatedResources(resource);
 
   return (
     <main>
@@ -115,6 +119,20 @@ export default function ResourcePage({ params }: ResourcePageProps) {
               </Fragment>
             ))}
           </dl>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="related-block">
+          <h2 id="related-heading">Related resources</h2>
+          <p className="related-note">
+            Other resources in {resource.category} or {resource.location}.
+          </p>
+          <ul className="card-grid">
+            {related.map((item) => (
+              <ResourceCard key={item.slug} resource={item} />
+            ))}
+          </ul>
         </section>
       )}
     </main>
