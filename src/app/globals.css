@@ -413,3 +413,41 @@ p {
   font-size: 0.9rem;
   margin-bottom: 0;
 }
+
+.primary-link {
+  background: var(--accent);
+  border-radius: 6px;
+  color: var(--accent-ink);
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  text-decoration: underline;
+}
+
+.not-found-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.not-found-grid h3 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.not-found-grid ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.not-found-grid li {
+  margin-bottom: 0.25rem;
+}
+
+@media (min-width: 560px) {
+  .not-found-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
