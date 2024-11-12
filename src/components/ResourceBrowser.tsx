@@ -4,15 +4,15 @@ import { useMemo, useState } from "react";
 import { ResourceCard } from "@/components/ResourceCard";
 import {
   categories,
+  filterResources,
   locations,
+  paginateResources,
+  sortResources,
   type Category,
-  type LocationName,
+  type Location,
   type Resource,
+  type SortOrder,
 } from "@/data/resources";
-
-const PAGE_SIZE = 6;
-
-type SortOrder = "name-asc" | "name-desc";
 
 interface ResourceBrowserProps {
   resources: Resource[];
@@ -21,41 +21,22 @@ interface ResourceBrowserProps {
 export function ResourceBrowser({ resources }: ResourceBrowserProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "All">("All");
-  const [location, setLocation] = useState<LocationName | "All">("All");
+  const [location, setLocation] = useState<Location | "All">("All");
   const [sort, setSort] = useState<SortOrder>("name-asc");
   const [page, setPage] = useState(1);
 
-  const visible = useMemo(() => {
-    const term = query.trim().toLowerCase();
-
-    return resources.filter((resource) => {
-      const matchesCategory =
-        category === "All" || resource.category === category;
-      const matchesLocation =
-        location === "All" || resource.location === location;
-      const matchesQuery =
-        term === "" ||
-        resource.name.toLowerCase().includes(term) ||
-        resource.description.toLowerCase().includes(term);
-
-      return matchesCategory && matchesLocation && matchesQuery;
-    });
-  }, [resources, query, category, location]);
-
-  const sorted = useMemo(() => {
-    const direction = sort === "name-asc" ? 1 : -1;
-
-    return [...visible].sort(
-      (a, b) => a.name.localeCompare(b.name) * direction
-    );
-  }, [visible, sort]);
-
-  const totalPages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const pageItems = sorted.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
+  const visible = useMemo(
+    () => filterResources(resources, { query, category, location }),
+    [resources, query, category, location]
   );
+
+  const sorted = useMemo(() => sortResources(visible, sort), [visible, sort]);
+
+  const {
+    items: pageItems,
+    page: currentPage,
+    totalPages,
+  } = paginateResources(sorted, page);
 
   function changeQuery(value: string) {
     setQuery(value);
@@ -67,7 +48,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
     setPage(1);
   }
 
-  function changeLocation(value: LocationName | "All") {
+  function changeLocation(value: Location | "All") {
     setLocation(value);
     setPage(1);
   }
@@ -135,7 +116,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
               id="location-filter"
               value={location}
               onChange={(event) =>
-                changeLocation(event.target.value as LocationName | "All")
+                changeLocation(event.target.value as Location | "All")
               }
             >
               <option value="All">All locations</option>

@@ -6,7 +6,7 @@ export type Category =
   | "Sports"
   | "Support";
 
-export type LocationName =
+export type Location =
   | "Alder Park"
   | "Millbrook"
   | "Southgate"
@@ -22,13 +22,30 @@ export interface Resource {
   name: string;
   description: string;
   category: Category;
-  location: LocationName;
+  location: Location;
   address: string;
   phone?: string;
   email?: string;
   website?: string;
   openingHours?: OpeningHours[];
 }
+
+export type SortOrder = "name-asc" | "name-desc";
+
+export interface ResourceFilters {
+  query?: string;
+  category?: Category | "All";
+  location?: Location | "All";
+}
+
+export interface ResourcePage {
+  items: Resource[];
+  page: number;
+  totalPages: number;
+  total: number;
+}
+
+export const PAGE_SIZE = 6;
 
 export const categories: Category[] = [
   "Food",
@@ -39,7 +56,7 @@ export const categories: Category[] = [
   "Support",
 ];
 
-export const locations: LocationName[] = [
+export const locations: Location[] = [
   "Alder Park",
   "Millbrook",
   "Southgate",
@@ -211,6 +228,58 @@ export function getResources(): Resource[] {
   return [...resources].sort((a, b) => a.name.localeCompare(b.name));
 }
 
+export function filterResources(
+  list: Resource[],
+  filters: ResourceFilters = {}
+): Resource[] {
+  const term = (filters.query ?? "").trim().toLowerCase();
+  const category = filters.category ?? "All";
+  const location = filters.location ?? "All";
+
+  return list.filter((resource) => {
+    const matchesCategory =
+      category === "All" || resource.category === category;
+    const matchesLocation =
+      location === "All" || resource.location === location;
+    const matchesQuery =
+      term === "" ||
+      resource.name.toLowerCase().includes(term) ||
+      resource.description.toLowerCase().includes(term);
+
+    return matchesCategory && matchesLocation && matchesQuery;
+  });
+}
+
+export function sortResources(
+  list: Resource[],
+  sort: SortOrder = "name-asc"
+): Resource[] {
+  const direction = sort === "name-asc" ? 1 : -1;
+
+  return [...list].sort(
+    (a, b) => a.name.localeCompare(b.name) * direction
+  );
+}
+
+export function paginateResources(
+  list: Resource[],
+  page: number,
+  pageSize: number = PAGE_SIZE
+): ResourcePage {
+  const size = Math.max(1, Math.trunc(pageSize) || PAGE_SIZE);
+  const total = list.length;
+  const totalPages = Math.max(1, Math.ceil(total / size));
+  const currentPage = Math.min(Math.max(Math.trunc(page) || 1, 1), totalPages);
+  const start = (currentPage - 1) * size;
+
+  return {
+    items: list.slice(start, start + size),
+    page: currentPage,
+    totalPages,
+    total,
+  };
+}
+
 export function getResource(slug: string): Resource | undefined {
   return resources.find((resource) => resource.slug === slug);
 }
@@ -227,15 +296,15 @@ export function getResourcesByCategory(category: Category): Resource[] {
   return getResources().filter((resource) => resource.category === category);
 }
 
-export function locationToSlug(location: LocationName): string {
+export function locationToSlug(location: Location): string {
   return location.toLowerCase().replace(/\s+/g, "-");
 }
 
-export function locationFromSlug(slug: string): LocationName | undefined {
+export function locationFromSlug(slug: string): Location | undefined {
   return locations.find((location) => locationToSlug(location) === slug);
 }
 
-export function getResourcesByLocation(location: LocationName): Resource[] {
+export function getResourcesByLocation(location: Location): Resource[] {
   return getResources().filter((resource) => resource.location === location);
 }
 
