@@ -14,7 +14,7 @@ export default function ResourceError({ error, reset }: ResourceErrorProps) {
   }, [error]);
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <div className="error-state" role="alert">
         <h1>This resource could not be loaded</h1>
         <p>

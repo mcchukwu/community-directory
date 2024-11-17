@@ -19,7 +19,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <header className="site-header">
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <header className="site-header" aria-label="Site">
           <div className="shell header-inner">
             <Link className="brand" href="/">
               Community Directory

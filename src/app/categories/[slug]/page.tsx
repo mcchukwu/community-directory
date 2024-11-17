@@ -42,7 +42,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   const matches = getResourcesByCategory(category);
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Breadcrumbs
         items={[{ label: "Home", href: "/" }, { label: category }]}
       />

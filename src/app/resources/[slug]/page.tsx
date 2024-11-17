@@ -45,7 +45,7 @@ export default function ResourcePage({ params }: ResourcePageProps) {
   const related = getRelatedResources(resource);
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -62,7 +62,7 @@ export default function ResourcePage({ params }: ResourcePageProps) {
         <Link href={`/categories/${categoryToSlug(resource.category)}`}>
           {resource.category}
         </Link>{" "}
-        ·{" "}
+        <span aria-hidden="true">·</span>{" "}
         <Link href={`/locations/${locationToSlug(resource.location)}`}>
           {resource.location}
         </Link>

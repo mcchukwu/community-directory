@@ -11,7 +11,7 @@ export default function Home() {
   const resources = getResources();
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <h1>Community Directory</h1>
       <p>
         {resources.length} community resources, all fictional sample data.

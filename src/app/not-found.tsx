@@ -8,7 +8,7 @@ import {
 
 export default function NotFound() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <h1>Page not found</h1>
       <p>
         We could not find that page. Check the address, or start again from the

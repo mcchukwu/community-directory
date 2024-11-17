@@ -42,7 +42,7 @@ export default function LocationPage({ params }: LocationPageProps) {
   const matches = getResourcesByLocation(location);
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <Breadcrumbs
         items={[{ label: "Home", href: "/" }, { label: location }]}
       />

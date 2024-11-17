@@ -14,7 +14,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <div className="error-state" role="alert">
         <h1>Something went wrong</h1>
         <p>

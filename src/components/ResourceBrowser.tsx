@@ -73,6 +73,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
   return (
     <>
       <form
+        aria-label="Search and filter resources"
         className="filters"
         role="search"
         onSubmit={(event) => event.preventDefault()}
@@ -93,6 +94,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
             <legend>Category</legend>
             <button
               type="button"
+              aria-current={category === "All" ? "true" : undefined}
               aria-pressed={category === "All"}
               onClick={() => changeCategory("All")}
             >
@@ -102,6 +104,7 @@ export function ResourceBrowser({ resources }: ResourceBrowserProps) {
               <button
                 key={item}
                 type="button"
+                aria-current={category === item ? "true" : undefined}
                 aria-pressed={category === item}
                 onClick={() => changeCategory(item)}
               >
