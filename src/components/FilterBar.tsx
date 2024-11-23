@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   categories,
   locations,
+  type Category,
   type Location,
   type SortOrder,
 } from "@/data/resources";
@@ -17,9 +18,19 @@ import {
 
 interface FilterBarProps {
   current: ResourceQuery;
+  allCount: number;
+  categoryCounts: Record<Category, number>;
 }
 
-export function FilterBar({ current }: FilterBarProps) {
+function chipName(label: string, count: number) {
+  return `${label}, ${count} ${count === 1 ? "resource" : "resources"}`;
+}
+
+export function FilterBar({
+  current,
+  allCount,
+  categoryCounts,
+}: FilterBarProps) {
   const router = useRouter();
   const [term, setTerm] = useState(current.query);
 
@@ -61,20 +72,28 @@ export function FilterBar({ current }: FilterBarProps) {
           <button
             type="button"
             aria-current={current.category === "All" ? "true" : undefined}
+            aria-label={chipName("All", allCount)}
             aria-pressed={current.category === "All"}
             onClick={() => go({ category: "All" })}
           >
             All
+            <span className="chip-count" aria-hidden="true">
+              {allCount}
+            </span>
           </button>
           {categories.map((item) => (
             <button
               key={item}
               type="button"
               aria-current={current.category === item ? "true" : undefined}
+              aria-label={chipName(item, categoryCounts[item])}
               aria-pressed={current.category === item}
               onClick={() => go({ category: item })}
             >
               {item}
+              <span className="chip-count" aria-hidden="true">
+                {categoryCounts[item]}
+              </span>
             </button>
           ))}
         </fieldset>

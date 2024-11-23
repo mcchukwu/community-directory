@@ -3,11 +3,13 @@ import Link from "next/link";
 import { FilterBar } from "@/components/FilterBar";
 import { ResourceCard } from "@/components/ResourceCard";
 import {
+  categories,
   filterResources,
   getResources,
   PAGE_SIZE,
   paginateResources,
   sortResources,
+  type Category,
 } from "@/data/resources";
 import {
   describeResourceQuery,
@@ -34,13 +36,31 @@ export default function Home({ searchParams }: HomePageProps) {
   const summary = describeResourceQuery(current);
   const rangeStart = page.total === 0 ? 0 : (page.page - 1) * PAGE_SIZE + 1;
   const rangeEnd = rangeStart + page.items.length - 1;
+  const categoryCounts = Object.fromEntries(
+    categories.map((category) => [
+      category,
+      filterResources(all, {
+        query: current.query,
+        category,
+        location: current.location,
+      }).length,
+    ])
+  ) as Record<Category, number>;
+  const allCount = filterResources(all, {
+    query: current.query,
+    location: current.location,
+  }).length;
 
   return (
     <main id="main-content" tabIndex={-1}>
       <h1>Community Directory</h1>
       <p>{all.length} community resources, all fictional sample data.</p>
 
-      <FilterBar current={current} />
+      <FilterBar
+        allCount={allCount}
+        categoryCounts={categoryCounts}
+        current={current}
+      />
 
       {page.total > 0 && (
         <p className="results-count" role="status">

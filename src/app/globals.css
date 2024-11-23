@@ -216,6 +216,12 @@ p {
   color: var(--accent-ink);
 }
 
+.chip-count {
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  margin-left: 0.35rem;
+}
+
 @media (min-width: 760px) {
   .filter-controls {
     align-items: end;
