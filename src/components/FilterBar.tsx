@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
@@ -9,6 +10,7 @@ import {
   type SortOrder,
 } from "@/data/resources";
 import {
+  hasActiveFilters,
   resourceQueryHref,
   type ResourceQuery,
 } from "@/lib/resource-query";
@@ -109,6 +111,14 @@ export function FilterBar({ current }: FilterBarProps) {
           </select>
         </div>
       </div>
+
+      {hasActiveFilters(current) && (
+        <p className="filter-actions">
+          <Link className="clear-filters" href="/">
+            Clear filters
+          </Link>
+        </p>
+      )}
     </form>
   );
 }

@@ -58,8 +58,7 @@ export function hasActiveFilters(query: ResourceQuery): boolean {
     query.query !== "" ||
     query.category !== "All" ||
     query.location !== "All" ||
-    query.sort !== "name-asc" ||
-    query.page > 1
+    query.sort !== "name-asc"
   );
 }
 

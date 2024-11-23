@@ -5,6 +5,7 @@ import { ResourceCard } from "@/components/ResourceCard";
 import {
   filterResources,
   getResources,
+  PAGE_SIZE,
   paginateResources,
   sortResources,
 } from "@/data/resources";
@@ -31,6 +32,8 @@ export default function Home({ searchParams }: HomePageProps) {
   const sorted = sortResources(matches, current.sort);
   const page = paginateResources(sorted, current.page);
   const summary = describeResourceQuery(current);
+  const rangeStart = page.total === 0 ? 0 : (page.page - 1) * PAGE_SIZE + 1;
+  const rangeEnd = rangeStart + page.items.length - 1;
 
   return (
     <main id="main-content" tabIndex={-1}>
@@ -38,6 +41,14 @@ export default function Home({ searchParams }: HomePageProps) {
       <p>{all.length} community resources, all fictional sample data.</p>
 
       <FilterBar current={current} />
+
+      {page.total > 0 && (
+        <p className="results-count" role="status">
+          {page.total === 1
+            ? "Showing 1 of 1 resource"
+            : `Showing ${rangeStart}–${rangeEnd} of ${page.total} resources`}
+        </p>
+      )}
 
       {page.items.length > 0 && (
         <ul className="card-grid">
@@ -52,11 +63,8 @@ export default function Home({ searchParams }: HomePageProps) {
           <h2 id="empty-heading">No resources match</h2>
           <p>
             Nothing matches {summary || "the current filters"}. Try a
-            different word, or clear the filters to see every resource.
+            different word, or use Clear filters to see every resource.
           </p>
-          <Link className="button-link" href="/">
-            Clear filters
-          </Link>
         </section>
       )}
 
