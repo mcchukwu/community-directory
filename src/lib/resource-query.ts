@@ -65,6 +65,33 @@ export function hasActiveFilters(query: ResourceQuery): boolean {
   );
 }
 
+export type PageItem = number | "ellipsis";
+
+export function pageItems(page: number, totalPages: number): PageItem[] {
+  const total = Math.max(1, Math.trunc(totalPages) || 1);
+  const current = Math.min(Math.max(Math.trunc(page) || 1, 1), total);
+
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, index) => index + 1);
+  }
+
+  const shown = new Set<number>([1, total, current]);
+  if (current > 1) shown.add(current - 1);
+  if (current < total) shown.add(current + 1);
+
+  const numbers = Array.from(shown).sort((a, b) => a - b);
+  const items: PageItem[] = [];
+
+  numbers.forEach((number, index) => {
+    if (index > 0 && number - numbers[index - 1] > 1) {
+      items.push("ellipsis");
+    }
+    items.push(number);
+  });
+
+  return items;
+}
+
 export function describeResourceQuery(query: ResourceQuery): string {
   const parts: string[] = [];
 

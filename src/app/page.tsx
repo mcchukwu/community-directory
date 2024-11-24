@@ -13,6 +13,7 @@ import {
 } from "@/data/resources";
 import {
   describeResourceQuery,
+  pageItems,
   parseResourceQuery,
   resourceQueryHref,
   type SearchParams,
@@ -91,21 +92,61 @@ export default function Home({ searchParams }: HomePageProps) {
       {page.totalPages > 1 && (
         <nav className="pagination" aria-label="Result pages">
           {page.page > 1 ? (
-            <Link href={resourceQueryHref({ ...current, page: page.page - 1 })}>
+            <Link
+              className="page-step"
+              href={resourceQueryHref({ ...current, page: page.page - 1 })}
+            >
               Previous
             </Link>
           ) : (
-            <span aria-disabled="true">Previous</span>
+            <span className="page-step" aria-disabled="true">
+              Previous
+            </span>
           )}
-          <p>
-            Page {page.page} of {page.totalPages}
-          </p>
+
+          <ol className="page-list">
+            {pageItems(page.page, page.totalPages).map((item, index) =>
+              item === "ellipsis" ? (
+                <li key={`gap-${index}`}>
+                  <span className="page-gap" aria-hidden="true">
+                    …
+                  </span>
+                  <span className="sr-only">More pages</span>
+                </li>
+              ) : item === page.page ? (
+                <li key={item}>
+                  <span
+                    className="page-number page-current"
+                    aria-current="page"
+                  >
+                    {item}
+                  </span>
+                </li>
+              ) : (
+                <li key={item}>
+                  <Link
+                    aria-label={`Page ${item}`}
+                    className="page-number"
+                    href={resourceQueryHref({ ...current, page: item })}
+                  >
+                    {item}
+                  </Link>
+                </li>
+              )
+            )}
+          </ol>
+
           {page.page < page.totalPages ? (
-            <Link href={resourceQueryHref({ ...current, page: page.page + 1 })}>
+            <Link
+              className="page-step"
+              href={resourceQueryHref({ ...current, page: page.page + 1 })}
+            >
               Next
             </Link>
           ) : (
-            <span aria-disabled="true">Next</span>
+            <span className="page-step" aria-disabled="true">
+              Next
+            </span>
           )}
         </nav>
       )}

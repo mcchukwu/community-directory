@@ -244,25 +244,42 @@ p {
 .pagination {
   align-items: center;
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   justify-content: center;
   margin-top: 1.5rem;
 }
 
-.pagination p {
-  font-size: 0.9rem;
+.page-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
   margin: 0;
+  padding: 0;
 }
 
 .pagination a,
-.pagination span[aria-disabled="true"] {
+.pagination span[aria-disabled="true"],
+.page-current,
+.page-gap {
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--ink);
+  display: inline-flex;
   font-size: 0.9rem;
-  padding: 0.45rem 0.9rem;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.45rem 0.7rem;
   text-decoration: none;
+}
+
+.pagination .page-step {
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
 }
 
 .pagination a:hover {
@@ -272,6 +289,22 @@ p {
 .pagination span[aria-disabled="true"] {
   color: var(--muted);
   opacity: 0.7;
+}
+
+.page-current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.page-gap {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  min-width: 1.5rem;
+  padding-left: 0.2rem;
+  padding-right: 0.2rem;
 }
 
 .sr-only {
