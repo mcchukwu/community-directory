@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   categories,
   locations,
+  sortOrders,
   type Category,
   type Location,
   type SortOrder,
@@ -125,8 +126,11 @@ export function FilterBar({
               go({ sort: event.target.value as SortOrder })
             }
           >
-            <option value="name-asc">Name A–Z</option>
-            <option value="name-desc">Name Z–A</option>
+            {sortOrders.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
           </select>
         </div>
       </div>

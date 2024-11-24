@@ -30,7 +30,19 @@ export interface Resource {
   openingHours?: OpeningHours[];
 }
 
-export type SortOrder = "name-asc" | "name-desc";
+export type SortOrder = "name-asc" | "name-desc" | "category-asc";
+
+export const DEFAULT_SORT: SortOrder = "name-asc";
+
+export const sortOrders: { value: SortOrder; label: string }[] = [
+  { value: "name-asc", label: "Name A–Z" },
+  { value: "name-desc", label: "Name Z–A" },
+  { value: "category-asc", label: "Category A–Z" },
+];
+
+export function isSortOrder(value: string): value is SortOrder {
+  return sortOrders.some((option) => option.value === value);
+}
 
 export interface ResourceFilters {
   query?: string;
@@ -252,13 +264,21 @@ export function filterResources(
 
 export function sortResources(
   list: Resource[],
-  sort: SortOrder = "name-asc"
+  sort: SortOrder = DEFAULT_SORT
 ): Resource[] {
-  const direction = sort === "name-asc" ? 1 : -1;
+  const sorted = [...list];
 
-  return [...list].sort(
-    (a, b) => a.name.localeCompare(b.name) * direction
-  );
+  if (sort === "category-asc") {
+    return sorted.sort(
+      (a, b) =>
+        a.category.localeCompare(b.category) ||
+        a.name.localeCompare(b.name)
+    );
+  }
+
+  const direction = sort === "name-desc" ? -1 : 1;
+
+  return sorted.sort((a, b) => a.name.localeCompare(b.name) * direction);
 }
 
 export function paginateResources(

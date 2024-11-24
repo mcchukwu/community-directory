@@ -1,6 +1,8 @@
 import {
   categoryFromSlug,
   categoryToSlug,
+  DEFAULT_SORT,
+  isSortOrder,
   locationFromSlug,
   locationToSlug,
   type Category,
@@ -25,12 +27,13 @@ function first(value: string | string[] | undefined): string {
 
 export function parseResourceQuery(params: SearchParams): ResourceQuery {
   const page = Number.parseInt(first(params.page), 10);
+  const sort = first(params.sort);
 
   return {
     query: first(params.q).trim(),
     category: categoryFromSlug(first(params.category)) ?? "All",
     location: locationFromSlug(first(params.location)) ?? "All",
-    sort: first(params.sort) === "name-desc" ? "name-desc" : "name-asc",
+    sort: isSortOrder(sort) ? sort : DEFAULT_SORT,
     page: Number.isFinite(page) && page > 0 ? page : 1,
   };
 }
@@ -45,7 +48,7 @@ export function resourceQueryHref(query: ResourceQuery): string {
   if (query.location !== "All") {
     params.set("location", locationToSlug(query.location));
   }
-  if (query.sort !== "name-asc") params.set("sort", query.sort);
+  if (query.sort !== DEFAULT_SORT) params.set("sort", query.sort);
   if (query.page > 1) params.set("page", String(query.page));
 
   const search = params.toString();
@@ -58,7 +61,7 @@ export function hasActiveFilters(query: ResourceQuery): boolean {
     query.query !== "" ||
     query.category !== "All" ||
     query.location !== "All" ||
-    query.sort !== "name-asc"
+    query.sort !== DEFAULT_SORT
   );
 }
 
