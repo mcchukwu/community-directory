@@ -29,9 +29,19 @@ export function generateMetadata({ params }: ResourcePageProps): Metadata {
     return { title: "Resource not found" };
   }
 
+  const path = `/resources/${resource.slug}`;
+
   return {
     title: resource.name,
     description: resource.description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      title: resource.name,
+      description: resource.description,
+      url: path,
+      siteName: "Community Directory",
+    },
   };
 }
 
