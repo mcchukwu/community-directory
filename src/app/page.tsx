@@ -68,6 +68,7 @@ export default function Home({ searchParams }: HomePageProps) {
           {page.total === 1
             ? "Showing 1 of 1 resource"
             : `Showing ${rangeStart}–${rangeEnd} of ${page.total} resources`}
+          {current.query && ` for “${current.query}”`}
         </p>
       )}
 

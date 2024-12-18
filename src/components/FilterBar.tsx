@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   categories,
   locations,
@@ -34,13 +34,38 @@ export function FilterBar({
 }: FilterBarProps) {
   const router = useRouter();
   const [term, setTerm] = useState(current.query);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const focusAfterSearch = useRef(false);
 
   useEffect(() => {
     setTerm(current.query);
   }, [current.query]);
 
+  useEffect(() => {
+    if (!focusAfterSearch.current) return;
+
+    focusAfterSearch.current = false;
+    inputRef.current?.focus();
+  }, [current.query]);
+
   function go(next: Partial<ResourceQuery>) {
     router.push(resourceQueryHref({ ...current, page: 1, ...next }));
+  }
+
+  function submitSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const next = term.trim();
+    focusAfterSearch.current = true;
+
+    if (next === current.query) {
+      // No navigation, so focus the field directly.
+      focusAfterSearch.current = false;
+      inputRef.current?.focus();
+      return;
+    }
+
+    go({ query: next });
   }
 
   return (
@@ -48,16 +73,14 @@ export function FilterBar({
       aria-label="Search and filter resources"
       className="filters"
       role="search"
-      onSubmit={(event) => {
-        event.preventDefault();
-        go({ query: term.trim() });
-      }}
+      onSubmit={submitSearch}
     >
       <div className="search-row">
         <label htmlFor="resource-search">Search resources</label>
         <div className="search-control">
           <input
             id="resource-search"
+            ref={inputRef}
             type="search"
             value={term}
             placeholder="Name or description"
