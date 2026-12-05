@@ -88,7 +88,9 @@ export default function ResourcePage({ params }: ResourcePageProps) {
             <>
               <dt>Phone</dt>
               <dd>
-                <a href={`tel:${resource.phone}`}>{resource.phone}</a>
+                <a href={`tel:${resource.phone.replace(/\s+/g, "")}`}>
+                  {resource.phone}
+                </a>
               </dd>
             </>
           )}

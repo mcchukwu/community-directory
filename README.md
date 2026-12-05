@@ -1,8 +1,8 @@
 # Community Directory
 
-A directory for browsing community resources: food banks, tutoring, clinics, arts groups, sports clubs and support services. Built with Next.js (App Router), React and TypeScript.
+A directory for browsing community resources across Lagos: food banks, tutoring, clinics, arts groups, sports clubs and support services. Built with Next.js (App Router), React and TypeScript.
 
-All twelve resources are fictional sample data. The names, addresses, phone numbers, emails and websites are invented, the `.example` domains do not resolve and the phone numbers are not real. Nothing here describes a real organisation.
+The four location names — Yaba, Ikeja, Surulere and Lekki — are real Lagos areas. Every organisation is invented, and the street addresses, phone numbers, emails and websites are illustrative sample data. The `.example` domains do not resolve and the phone numbers are not real. Nothing here describes a verified organisation.
 
 ## Requirements
 
@@ -44,11 +44,11 @@ The home page keeps its state in the URL, so a filtered view can be refreshed, b
 | --- | --- | --- |
 | `q` | Free text, matched against name and description | empty |
 | `category` | `food`, `education`, `health`, `arts`, `sports`, `support` | all |
-| `location` | `alder-park`, `millbrook`, `southgate`, `harbour-view` | all |
+| `location` | `yaba`, `ikeja`, `surulere`, `lekki` | all |
 | `sort` | `name-asc`, `name-desc`, `category-asc` | `name-asc` |
 | `page` | Page number, six resources per page | `1` |
 
-Example: `/?q=clinic&location=harbour-view&sort=name-desc`.
+Example: `/?q=clinic&location=lekki&sort=name-desc`.
 
 Category chips show how many resources match the current search and location. Clear filters removes every parameter. An unknown or out-of-range value falls back to the default, and an out-of-range page is clamped to the last page.
 
